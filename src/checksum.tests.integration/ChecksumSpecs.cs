@@ -1,4 +1,4 @@
-﻿namespace checksum.tests
+﻿namespace checksum.tests.integration
 {
     using System;
     using System.Diagnostics;
