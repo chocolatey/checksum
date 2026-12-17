@@ -36,7 +36,7 @@ Task("Prepare-Chocolatey-Packages")
 
 
     // Copy main file
-    CopyFile(BuildParameters.Paths.Directories.PublishedApplications + "/checksum/checksum.exe", BuildParameters.Paths.Directories.ChocolateyNuspecDirectory + "/tools/app/checksum.exe");
+    CopyFile(BuildParameters.Paths.Directories.PublishedApplications + "/checksum/net48/checksum.exe", BuildParameters.Paths.Directories.ChocolateyNuspecDirectory + "/tools/app/checksum.exe");
 });
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -58,6 +58,7 @@ BuildParameters.SetParameters(context: Context,
                             productDescription: "chocolatey is a product of Chocolatey Software, Inc. - All Rights Reserved.",
                             productCopyright: string.Format("Copyright © 2017 - {0} Chocolatey Software, Inc. Copyright © 2011 - 2017, RealDimensions Software, LLC - All Rights Reserved.", DateTime.Now.Year),
                             shouldStrongNameSignDependentAssemblies: false,
+                            shouldRunInspectCode: false,
                             treatWarningsAsErrors: false,
                             shouldPublishAwsLambdas: false,
                             getFilesToSign: getFilesToSign);
@@ -66,4 +67,4 @@ ToolSettings.SetToolSettings(context: Context);
 
 BuildParameters.PrintParameters(Context);
 
-Build.Run();
+Build.RunDotNet();
