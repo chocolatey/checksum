@@ -199,4 +199,18 @@ object ChecksumQA : BuildType({
             withPendingChangesOnly = false
         }
     }
+    dependencies {
+        dependency(Checksum) {
+            snapshot {
+                onDependencyFailure = FailureAction.FAIL_TO_START
+                synchronizeRevisions = true
+                reuseBuilds = ReuseBuilds.SUCCESSFUL
+            }
+
+            artifacts {
+                cleanDestination = true
+                artifactRules = "*.opencover.xml=>%system.teamcity.build.checkoutDir%\\SonarQubeCoverage"
+            }
+        }
+    }
 })
